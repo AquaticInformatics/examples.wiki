@@ -1,0 +1,1 @@
+The [SdkExamples](../tree/master/TimeSeries/PublicApis/SdkExamples) folder contains a single Visual Studio solution for building all of the .NET SDK example programs and utilities.
