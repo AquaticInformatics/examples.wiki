@@ -107,13 +107,43 @@ The command line can mix any number of `/Name=value`, '-name=value`, and `@optio
 - When an `@options.txt` file is encountered, the file is read, stripped of comments and blank lines, and the remaining lines from the file are injected into the command line argument collection, instead of the named `@filename.ext`.
 - The utility doesn't actually know or care if an option came from the command line or from a text file.
 
+If the `threeoptions.txt` file contained these three lines:
+
+```
+/Option1=one
+/Option2=two
+/Option3=3
+```
+
+Then the following command lines in a bash shell have the same effect:
+
+```sh
+# Just set all the options from a command line
+$ mytool -option1=one -option2=two -option3=3
+
+# Only use the file
+$ mytool @threeoptions.txt
+
+# Mix and match example 1. The values from the file "win" because they appear later
+$ mytool -option1=1 @threeoptions.txt
+
+# Mix and match example 2. Option3 will be "three" (from the command line, not "3" from the file)
+$ mytool @threeoptions.txt -option3=three
+```
+
 This allows you to flexibly use different `@files` for different types of settings.
+
+You can also use `@files` as templates, and then override anything later in the command line.
 
 ## Does the order of command line options matter?
 
-Usually no. Options can be set in any order.
+Usually no. Usually command line options can be set in any order.
 
-Most options are used to set a single value. This wiki page has been showing various forms of the fictitious `mytool /Title="Some title"` option to set the title property of a tool. If the command line contains multiple `/Title=xxx` options, the last option set will win.
+### Options which set a single value can appear in any order.
+
+Most options in the tools are used to set a single value, like `/Server=xxx` to set the AQTS server connection. For options that set a single value, only the last value specified on the command line is retained.
+
+This wiki page has been showing various forms of the fictitious `mytool /Title="Some title"` option to set the title property of a tool. If the command line contains multiple `/Title=xxx` options, the last option set will win.
 
 ```sh
 $ mytool.exe -title="Title 1" -title="Title 2"
@@ -123,6 +153,8 @@ The title is: Title 2
 ```
 
 The tool will behave as if `/Title="Title 1"` was never specified.
+
+### Order DOES MATTER for options which set collections of values
 
 The **order of command line options does matter when specifying collections of items**.
 
