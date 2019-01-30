@@ -11,6 +11,7 @@
     1. [[Field data plugins]]
     2. [[Python integration]]
     3. [[R integration]]
-    4. [[Tableau web connector]]
+    4. [[bash, curl, and jq]]
+    5. [[Tableau web connector]]
 4. [[AQTS sample files]]
     1. [[Field data files]]
