@@ -2,7 +2,7 @@ Welcome to the examples wiki!
 
 The examples repo includes a number of open sourced utilities and example integrations for the [AQUARIUS Platform](http://aquaticinformatics.com/products/) of environmental monitoring products.
 
-Do you have something interesting to share or showcase? Feel free to [contribute](../blob/master/CONTRIBUTING.md) a pull request to .
+Do you have something interesting to share or showcase? Feel free to [contribute](../blob/master/CONTRIBUTING.md) a pull request.
 
 1. [[AQTS utilities]]
     1. [[Common command line options]]
