@@ -34,13 +34,13 @@ Our console-based tools can be launched from a number of different command shell
 
 Here is a table showing how you can set a option called ReportName with a value contain a space.
 
-| Context | Double or single quotes? | Example ReportName value with spaces | Description |
-|---|---|---|---|
-| **CMD** | Double - Yes<br/>Single - No | `-ReportName="My Report"` | CMD.exe is the default command prompt on Windows. |
-| **PowerShell** | Double - Yes<br/>Single - Yes | `-ReportName="My Report"`<br/>`-ReportName='My Report'` | PowerShell supports single or double quotes. The starting quote character must match the ending quote character. |
-| **bash** | Double - Yes<br/>Single - Yes | `-ReportName="My Report"`<br/>`-ReportName='My Report'` | Bash (and other *nix shells) supports single or double quotes. The starting quote character must match the ending quote character. |
-| [`@options.txt`](#use-the-filenameext-syntax-to-specify-options-in-a-text-file) | Double - No<br/>Single - No | `-ReportName=My Report` | The `@options.txt` format treats each line as separate argument, so no special quote characters are required to include a value containing a space. |
 
+| Context | Double quotes? | Single quotes? | Example |
+|---|---|---|---|
+| **CMD** | Y | N | `-ReportName="My Report"` <br/><br/> CMD.exe is the default command prompt on Windows. |
+| **PowerShell** | Y | Y | `-ReportName="My Report"`<br/>`-ReportName='My Report'` <br/><br/> PowerShell supports single or double quotes. The starting quote character must match the ending quote character. |
+| **bash** | Y | Y | `-ReportName="My Report"`<br/>`-ReportName='My Report'` <br/><br/> Bash (and other *nix shells) supports single or double quotes. The starting quote character must match the ending quote character. |
+| [`@options.txt`](#use-the-filenameext-syntax-to-specify-options-in-a-text-file) | N | N | `-ReportName=My Report` <br/><br/> The `@options.txt` format treats each line as separate argument, so no special quote characters are required to include a value containing a space. |
 
 
 ## Use the `@filename.ext` syntax to specify options in a text file
