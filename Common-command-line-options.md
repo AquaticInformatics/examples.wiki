@@ -26,6 +26,23 @@ Command line parsing tries to be as case-insensitive as possible, to be more wri
 
 The "Name" portion of `/Name=value` or `-name=value` is always case-insensitive, but the "value" portion may not be case-insensitive. That behaviour will be option-specific, so you'll need to check the tool's help page for details.
 
+## Understand how your command shell treats spaces
+
+**TL;DR** - Use `"double-quotes"` to surround any significant whitespace on the command line. Don't use quotes from within an [`@options.txt` file](#use-the-filenameext-syntax-to-specify-options-in-a-text-file) (see below for details)
+
+Our console-based tools can be launched from a number of different command shells on a Windows system. All shells use spaces to separate command-line options by default, but each shell has different rules on how to include a space an argument.
+
+Here is a table showing how you can set a option called ReportName with a value contain a space.
+
+| Context | Double or single quotes? | Example ReportName value with spaces | Description |
+|---|---|---|---|
+| **CMD** | Double - Yes<br/>Single - No | `-ReportName="My Report"` | CMD.exe is the default command prompt on Windows. |
+| **PowerShell** | Double - Yes<br/>Single - Yes | `-ReportName="My Report"`<br/>`-ReportName='My Report'` | PowerShell supports single or double quotes. The starting quote character must match the ending quote character. |
+| **bash** | Double - Yes<br/>Single - Yes | `-ReportName="My Report"`<br/>`-ReportName='My Report'` | Bash (and other *nix shells) supports single or double quotes. The starting quote character must match the ending quote character. |
+| [`@options.txt`](#use-the-filenameext-syntax-to-specify-options-in-a-text-file) | Double - No<br/>Single - No | `-ReportName=My Report` | The `@options.txt` format treats each line as separate argument, so no special quote characters are required to include a value containing a space. |
+
+
+
 ## Use the `@filename.ext` syntax to specify options in a text file
 
 All the console utilities allow you to specify some or all of your command line options in a text file.
