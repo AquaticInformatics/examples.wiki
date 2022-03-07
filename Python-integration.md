@@ -32,6 +32,7 @@ The `timeseries_client.py`  wrapper exposes a few helper methods to make your py
 | `getTimeSeriesData(seriesIds, queryFrom, queryTo)` | Gets data for up to 10 series, using interpolation rules to time-align the data from series 2 through 10 to the first series. |
 
 ## Revision History
+
 - 2022-Mar-06 - Fixed an IndexOutOfRangeError in the `flattenResponse()` method
 - 2022-Feb-28 - Added `_create_authenticated_endpoint()` method to access extended API endpoints
 - 2021-Dec-14 - Improved parsing of location identifiers, and automatically re-authenticate if a session times out. 
@@ -468,6 +469,29 @@ locationData = timeseries.publish.send_batch_requests('/GetLocationData', [{'Loc
 ```
 
 Either approach is fine, but sometimes the batch-fetch might save a few minutes in a long-running script.
+
+
+# Example 4 - Fetching per-point grades & qualifiers
+
+The `GET /AQUARIUS/Publish/v2/GetTimeSeriesCorrectedData` operation (exposed by the `getTimeSeriesCorrectedData()` wrapper method) will return a list of points, plus separate lists of time-ranged metadata, where each item has a StartTime and EndTime property:
+- Grades
+- Approval Levels
+- Method Codes
+- Qualifiers
+- Gap Tolerances
+- Notes
+
+Integrations will often want to know which metadata applies to which points. The `flattenResponse()` helper method will apply the appropriate metadata to each received point, so your integration can more easily put it in a table-shape for further analysis.
+
+```python
+# Fetch a series from a specific start time
+series = client.getTimeSeriesCorrectedData('Stage.Telemetry@5007', queryFrom='2022-02-01T00:00:00-05:00')
+# each series['Points'][i] will have two 'Timestamp' and 'Value' properties
+
+# Now flatten the metadata, projecting each metadata onto each point
+client.flattenResponse(series)
+# each series['Points'][i] will have six more properties added: 'Timestamp' and 'Value', plus 'GradeCode", 'Approval', 'Method', 'GapTolerance', 'Qualifiers', and 'Notes'
+```
 
 # AQUARIUS Samples API
 
