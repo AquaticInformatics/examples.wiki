@@ -1,3 +1,7 @@
+The `timeseries_client.py` file is an API wrapper for AQTS systems for easy consumption in Python projects.
+
+The [AQUARIUS Samples API](#aquarius-samples-api) is also supported.
+
 ## This is a Python 3 project
 Requirements: Python 3.7-or-greater
 
@@ -9,6 +13,23 @@ The [`timeseries_client.py`](https://github.com/AquaticInformatics/examples/blob
 ```bash
 $ pip install requests pytz pyrfc3339
 ```
+
+## Helper methods in the `timeseries_client.py` wrapper
+
+The `timeseries_client.py`  wrapper exposes a few helper methods to make your python integrations simpler.
+
+| Method | Description |
+|---|---|
+| `iso8601(datetime)` | Converts a Python datetime into an ISO 8601 text string. |
+| `datetime(text)` | Converts an ISO8601 text string into a python datetime. |
+| `getTimeSeriesUniqueId(timeSeriesIdentifier)` | Gets the unique ID from a text identifier. Will raise a `ModelNotFoundException` if the location or time-series does not exist. |
+| `getLocationData(locationIdentifier)` | Gets the attributes of a location. |
+| `getReportList()` - Gets the list of generated reports on the system. |
+| `deleteReport(reportUniqueId)` | Deletes a specific generated report. |
+| `uploadExternalReport(locationUniqueId, pathToFile, title)` | Uploads a file as an externally-generated report. |
+| `getTimeSeriesCorrectedData(identifier, queryFrom, QueryTo)` | Gets the corrected signal for one series. |
+| `flattenResponse(timeseriesdataresponse)` | Projects points/grades/qualifiers/methods/notes to each point. |
+| `getTimeSeriesData(seriesIds, queryFrom, queryTo)` | Gets data for up to 10 series, using interpolation rules to time-align the data from series 2 through 10 to the first series. |
 
 ## Revision History
 - 2022-Mar-06 - Fixed an IndexOutOfRangeError in the `flattenResponse()` method
@@ -308,19 +329,6 @@ To construct correct `datetime` objects, you will need to use the `pytz` library
 >>> timeseries.iso8601(timeseries.datetime('2017-07-01T00:00:00-04:00'))
 '2017-07-01T04:00:00.000000Z'
 ```
-
-## Helper methods in the `timeseries_client.py` wrapper
-
-The `timeseries_client.py`  wrapper exposes a few helper methods to make your python integrations simpler.
-
-- `iso8601(datetime)` - Converts a Python datetime into an ISO 8601 text string
-- `datetime(text)` - Converts an ISO8601 text string into a python datetime
-- `getTimeSeriesUniqueId(timeSeriesIdentifier)` - Gets the unique ID from a text identifier
-    - Will raise a `ModelNotFoundException` if the location or time-series does not exist
-- `getLocationData(locationIdentifier)` - Gets the attributes of a location
-- `getReportList()` - Gets the list of generated reports on the system
-- `deleteReport(reportUniqueId)` - Deletes a specific generated report
-- `uploadExternalReport(locationUniqueId, pathToFile, title)` - Uploads a file as an external report
 
 # Example 1 - Finding the unique ID of a time-series
 
