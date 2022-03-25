@@ -1,4 +1,4 @@
-The `timeseries_client.py` file is an API wrapper for AQTS systems for easy consumption in Python projects.
+The [`timeseries_client.py`](https://github.com/AquaticInformatics/examples/tree/master/TimeSeries/PublicApis/Python) file is an API wrapper for AQTS systems for easy consumption in Python projects.
 
 The [AQUARIUS Samples API](#aquarius-samples-api) is also supported.
 
