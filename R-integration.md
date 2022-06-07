@@ -23,7 +23,7 @@ Install these packages to enable basic communication with your AQTS server from 
 |---|---|---|
 |**connect**( hostname, username, password )| All | Connects to the AQTS app server with the given credentials. |
 |**disconnect**()| All | Disconnects the session from the app server. |
-|**getTimeSeriesUniqueId**( timeSeriesIdentifier )| 201x | Gets the uniqueID of the time-series, required for many other methods. For 3.x systems, this method just returns the identifier, since uniqueIDs are a 201x feature.|
+|**getTimeSeriesUniqueId**( timeSeriesIdentifier )| 20xx | Gets the uniqueID of the time-series, required for many other methods. For 3.x systems, this method just returns the identifier, since uniqueIDs are a 201x feature.|
 |**getLocationIdentifier**( timeSeriesIdentifier )| All | Extracts the location identifier from a "Parameter.Label@Location" time-series identifier |
 |**getLocationData**( locationIdentifier )| All | Gets the location data, including extended-attributes. |
 |**getRatings**( locationIdentifier, queryFrom, queryTo, inputParameter, outputParameter )| All | Gets all the rating models matching the request filter. |
@@ -35,19 +35,25 @@ Install these packages to enable basic communication with your AQTS server from 
 |**uploadExternalReport**( locationDataOrIdentifier, pathToFile, title, deleteDuplicateReports ) | 2017.3+ | Uploads an external report to the given location. |
 |**getReportList**() | 2017.3+ | Gets all the generated reports on the system. |
 |**deleteReport**( reportUniqueId ) | 2017.3+ | Deletes a report from the system. |
+|**appendPoints**( seriesIdentifierOrUniqueId, points, start, end ) | 20xx | Queues points to be appended to a basic time-series, returning an appendRequestIdentifier.<br/><br/>If `start` and `end` are provided, an overwrite append will be performed. |
+|**appendReflectedPoints**( seriesIdentifierOrUniqueId, points, start, end ) | 20xx | Queues points to be appended points to a reflected time-series, returning an appendRequestIdentifier. |
+|**getAppendStatus**( appendRequestIdentifier ) | 20xx | Gets the status of an append request identifier. |
+|**waitForCompletedAppendRequest**( appendRequestIdentifier, timeout ) | 20xx | Waits for an append request to be completed. |
 
 ## Revision History
 
 - 2022-Jun-07 - Added `appendPoints()`, `appendReflectedPoints()`, `getAppendStatus()`, and `waitForCompletedAppendRequest()` helper methods.
-- 
+- 2022-Jun-30 - Bugfix for `uploadExternalReports()`
+- 2018-Mar-22 - First stable release for AQTS 20xx and 3.x systems.
 
 ### Examples
 
 - Example 1 - [Plotting stage vs. discharge](#example-1---plotting-stage-vs-discharge)
-- Example 2 - [Wind rose plots](./WindRose)
-- Example 3 - [Flood Frequency Analysis curves](./FloodFrequencyAnalysis)
-- Example 4 - [Intensity Duration Frequency plots](./IntensityDurationFrequency)
-- Example 5 - [Flow Duration curves](./FlowDurationCurve)
+- Example 2 - [Wind rose plots](https://github.com/AquaticInformatics/examples/tree/master/TimeSeries/PublicApis/R/WindRose)
+- Example 3 - [Flood Frequency Analysis curves](https://github.com/AquaticInformatics/examples/tree/master/TimeSeries/PublicApis/R/FloodFrequencyAnalysis)
+- Example 4 - [Intensity Duration Frequency plots](https://github.com/AquaticInformatics/examples/tree/master/TimeSeries/PublicApis/R/IntensityDurationFrequency)
+- Example 5 - [Flow Duration curves](https://github.com/AquaticInformatics/examples/tree/master/TimeSeries/PublicApis/R/FlowDurationCurve)
+- Example 6 - [Appending points](#example-6---appending-points)
 
 ## The `timeseries_client.R` API wrapper
 
@@ -121,7 +127,7 @@ The first step is simply to connect to AQTS and grab a year's worth of data for 
 
 ```R
 # Connect to AQTS
-> timeseries$connect("myserver", "admin", "admin")
+> timeseries$connect("https://myserver", "admin", "admin")
 
 # Get the time-sligned data for the year 2012 for a discharge and stage time-series
 > json = timeseries$getTimeSeriesData(c("Discharge.Working@Location","Stage.Working@Location"),
@@ -140,3 +146,28 @@ And here is the plot, which should match the rating curve for 2012.
 
 ![Stage vs Discharge](https://raw.githubusercontent.com/AquaticInformatics/examples/master/TimeSeries/PublicApis/R/images/StageVsDischarge.png "Stage vs. Discharge")
 
+## Example 6 - Appending points
+
+There are two helper methods in the wrapper for appending points to a time-series:
+- `timeseries$appendPoints( seriesIdentifierOrUniqueId, points, start, end )` - For appending to basic time-series
+- `timeseries$appendReflectedPoints( seriesIdentifierOrUniqueId, points, start, end )` - For appending to reflected time-series
+
+The methods are quite similar:
+- The `seriesIdentifierOrUniqueId` parameter can be a text identifier like `Stage.Working@Location` or a uniqueID like `0123456789abcdef0123456789abcdef`.
+- The `points` dataframe parameter, with `points$Time` and `points$Value` columns.
+- Optional `start` and `end` parameters. When specified, then `start` <= `points$Time` <= `end` must be true. All the points must be within the time-range.
+- Both methods return a "append request identifier", a text value that can be used with the `timeseries$getAppendStatus()` or `timeseries$waitForCompletedAppendRequest()` methods if your integration needs to wait for the queued points to be processed by AQTS.
+
+Most integrations don't actually need to wait for the appended points to be processed.
+
+```R
+# Connect to the app server
+timeseries$connect("https://myserver", "admin", "admin")
+
+# Load a points CSV into a dataframe
+points <- read.csv(file = 'mypoints.csv')
+
+# Append the points to the Stage time series, without waiting for the request to fully processed
+timeseries$appendPoints( "Stage.Telemetery@Location", points )
+
+```
