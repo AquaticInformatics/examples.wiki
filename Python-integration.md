@@ -30,6 +30,10 @@ The `timeseries_client.py`  wrapper exposes a few helper methods to make your py
 | `getTimeSeriesCorrectedData(identifier, queryFrom, QueryTo)` | Gets the corrected signal for one series. |
 | `flattenResponse(timeseriesdataresponse)` | Projects points/grades/qualifiers/methods/notes to each point. |
 | `getTimeSeriesData(seriesIds, queryFrom, queryTo)` | Gets data for up to 10 series, using interpolation rules to time-align the data from series 2 through 10 to the first series. |
+| `appendPoints(series_identifier_or_unique_id, points, start, end)` | Appends points to a basic series. If start and end are specified, an overwrite append will be performed.<br/><br/>Returns an identifier which can be used in subsequent `waitForCompletedAppendRequest()` or `getAppendStatus()` calls.|
+| `appendReflectedPoints(series_identifier_or_unique_id, points, start, end)` | Appends points to a reflected series. <br/><br/>Returns an identifier which can be used in subsequent `waitForCompletedAppendRequest()` or `getAppendStatus()` calls. |
+| `getAppendStatus(append_request_identifier)` | Returns the status of an append request. |
+| `waitForCompletedAppendRequest(append_request_identifier, timeout)` | Waits for an append request to be completed. The timeout defaults to 5 minutes. |
 
 ## Revision History
 
